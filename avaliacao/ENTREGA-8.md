@@ -20,6 +20,7 @@
 - `docs/adrs/ADR-0001` a `ADR-0008`.
 - `docs/CONTRIBUICOES-S4.md`.
 - `Makefile`, `docker-compose.yaml`, `docker-compose.dev.yaml`, `docker-compose.prod.yaml`, `conf/nginx.conf.template`, `conf/init-db.sql`, Dockerfiles e código/testes de `api-estoque/` e `frontend/`.
+- `conf/views.sql` e PR de recuperação individual #219 (`rec-8`).
 - Issues, Project 33, PRs da etapa (#173, #175, #176, #177, #178, #179, #181, #182, #188, #189, #190 e #192), checks, histórico Git e [release `0.4.0`](https://github.com/IFSC-ES2/es2-2026_2-equipe-2/releases/tag/0.4.0).
 
 ## 1. Descrição — Resumo da Entrega
@@ -146,7 +147,7 @@ O staging, porém, não é disponibilizado em endereço externo; a própria equi
 
 - **Categoria:** processo e contribuição individual.
 - **Relevância:** média.
-- **Evidência:** `docs/CONTRIBUICOES-S4.md` atribui SQL/staging a Bernardo e protótipo a Monica. O histórico mostra documentação/revisões para Bernardo sem implementação SQL claramente atribuível; a tela final do dashboard é principalmente de Isac, enquanto Monica tem `55e6008` e PR #182 do protótipo. Daniel concentra backend, documentação e integração; Isac concentra infraestrutura, CI e frontend; Victor concentra métricas/riscos/revisões.
+- **Evidência:** `docs/CONTRIBUICOES-S4.md` atribui SQL/staging a Bernardo e protótipo a Monica. Na janela da entrega, o histórico mostra documentação/revisões para Bernardo sem implementação SQL claramente atribuível (as views SQL de sua autoria vieram depois, na recuperação `rec-8`); a tela final do dashboard é principalmente de Isac, enquanto Monica tem `55e6008` e PR #182 do protótipo. Daniel concentra backend, documentação e integração; Isac concentra infraestrutura, CI e frontend; Victor concentra métricas/riscos/revisões.
 - **Impacto:** reduz a precisão do registro de autoria e da avaliação de colaboração, embora não elimine as contribuições documentadas.
 - **Recomendação:** vincular cada responsabilidade a commits, PRs, reviews, issues e validações datadas, distinguindo protótipo, implementação final, revisão e integração.
 
@@ -154,7 +155,8 @@ O staging, porém, não é disponibilizado em endereço externo; a própria equi
 
 Notas de contribuição são distintas da nota coletiva. Foram consideradas relevância, oportunidade, integração, revisão e responsabilidades — não apenas quantidade de commits.
 
-- **Bernardo Amaral Lisboa:** dois commits na janela (`38021f9` e `e55f1a3`, 41 linhas), ambos às 22h de 11/11 e restritos a `docs/CONTRIBUICOES-S4.md`. Nesse registro ele se atribui a issue #158 (consultas SQL agregadas do dashboard), mas as consultas foram implementadas por Daniel (`84d0df1`, `DashboardRepository`); também se atribui a #169 (staging acessível), não entregue. Registrou seis aprovações de PR (#173, #178, #179, #189, #190 e #192), todas sem comentário; apenas a de #173, em 30/10, antecede o último dia. A contribuição rastreável é pequena, concentrada no fechamento e o registro de contribuições superestima sua participação.
+- **Bernardo Amaral Lisboa:** dois commits na janela (`38021f9` e `e55f1a3`, 41 linhas), ambos às 22h de 11/11 e restritos a `docs/CONTRIBUICOES-S4.md`. Nesse registro ele se atribui a issue #158 (consultas SQL agregadas do dashboard), mas as consultas foram implementadas por Daniel (`84d0df1`, `DashboardRepository`); também se atribui a #169 (staging acessível), não entregue. Registrou seis aprovações de PR (#173, #178, #179, #189, #190 e #192), todas sem comentário; apenas a de #173, em 30/10, antecede o último dia. A contribuição rastreável na janela é pequena, concentrada no fechamento e o registro de contribuições superestima sua participação.
+  - **Recuperação individual (branch `rec-8`, [PR #219](https://github.com/IFSC-ES2/es2-2026_2-equipe-2/pull/219)).** Sete commits de Bernardo em 18/11 (09h36–10h01), integrados à `main` em 27/11 (`dddc7c4`), entregam a issue #158 que lhe estava atribuída: onze views em `conf/views.sql` (resumo de vendas, produtos e categorias mais vendidos por 30/90/365 dias, estoque baixo e maiores estoques), `DashboardRepository` passando a consultá-las com validação do período por lista fechada, e o serviço `db-views` em `docker-compose.yaml`, que reaplica as views a cada subida, inclusive sobre banco existente. Verificação local em PostgreSQL 17, com `init-db.sql` e `views.sql` de `dddc7c4`: o script é idempotente (duas execuções sem erro) e as views retornam, sobre os dados de demonstração, os mesmos valores das consultas anteriores (por exemplo, 12 vendas, 39 itens e R$ 15.529,57 em 30 dias). O artefato é funcional e alinhado à responsabilidade declarada, mas reescreve consultas já implementadas por Daniel (`84d0df1`) sem ganho funcional; duplica o SQL por período e entre `views.sql` e `init-db.sql` (este também reformatado por inteiro, +264/−141 linhas, das quais 123 efetivas); fixa em 5 o limite de maiores estoques dentro da view; não acrescenta testes nem atualiza README, `DEPLOY.md`, `ARQUITETURA.md`, `USO-IA.md` ou a issue #158; e não trata o staging (#169). O PR foi aprovado por Daniel em três minutos, sem comentário, com o check `check-main-pull-request` em falha, e a descrição não indica onde estão as evidências.
 
 - **Daniel Luiz da Rocha Cordeiro:** realizou a correção da baixa de estoque, planejamento, endpoints e testes do dashboard, Swagger, README, barra lateral e integração final; foi autor de diversos PRs. A contribuição é central e diversificada, mas grande parte da consolidação ficou concentrada no fechamento da janela.
 
@@ -191,7 +193,7 @@ Escala 0–10, considerando conteúdo, relevância, aderência às responsabilid
 
 | Integrante                    | Nota individual | Justificativa resumida                                                                                                                                                                          |
 | ----------------------------- | --------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bernardo Amaral Lisboa        |         **5,0** | Apenas o registro de contribuições (41 linhas, 11/11) e aprovações sem comentário; SQL e staging que se atribui não são de sua autoria ou não foram entregues.                                  |
+| Bernardo Amaral Lisboa        |         **6,0** | Na janela, apenas o registro de contribuições (11/11) e aprovações sem comentário. A recuperação (`rec-8`) entrega as views SQL da #158, funcionais e verificadas, mas derivadas de consultas já existentes, sem testes nem documentação; staging (#169) não entregue. |
 | Daniel Luiz da Rocha Cordeiro |         **8,8** | Correção de estoque, dashboard backend, Swagger, README e integração final; contribuição central, consolidada no fechamento da janela.                                                          |
 | Isac Lehmkuhl dos Santos      |         **8,3** | Deploy local, `DEPLOY.md`, CI e dashboard frontend, com revisões; sem staging externo e atividade concentrada no fim da janela.                                                                 |
 | Monica Cancellier             |         **4,5** | Um commit de 60 linhas com protótipo alinhado a UI/UX, entregue no último dia, depois do início da implementação da tela; sem revisões ou integração.                                           |
@@ -205,7 +207,7 @@ A nota composta da Entrega 8 combina 30% da nota coletiva e 70% da contribuiçã
 
 | Integrante                    | Coletiva | Individual |                              Cálculo | Nota composta |
 | ----------------------------- | -------: | ---------: | -----------------------------------: | ------------: |
-| Bernardo Amaral Lisboa        |      7,4 |        5,0 | `(7,4 × 0,30) + (5,0 × 0,70) = 5,72` |       **5,7** |
+| Bernardo Amaral Lisboa        |      7,4 |        6,0 | `(7,4 × 0,30) + (6,0 × 0,70) = 6,42` |       **6,4** |
 | Daniel Luiz da Rocha Cordeiro |      7,4 |        8,8 | `(7,4 × 0,30) + (8,8 × 0,70) = 8,38` |       **8,4** |
 | Isac Lehmkuhl dos Santos      |      7,4 |        8,3 | `(7,4 × 0,30) + (8,3 × 0,70) = 8,03` |       **8,0** |
 | Monica Cancellier             |      7,4 |        4,5 | `(7,4 × 0,30) + (4,5 × 0,70) = 5,37` |       **5,4** |
