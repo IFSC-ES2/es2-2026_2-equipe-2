@@ -16,13 +16,14 @@ Todas as notas numéricas estão em escala de **0 a 10**.
 | Entrega 8 - Sprint 4               |   10 |           7,4 |      6,4 |    8,4 |  8,0 |    5,4 |    6,1 |
 | Entrega 9 - Release Candidate      |   10 |           6,8 |      6,9 |    8,1 |  8,2 |    5,9 |    7,5 |
 | Entrega 10 - Apresentação Final    |   10 |           7,9 |      7,9 |    7,9 |  7,9 |    7,9 |    7,9 |
+| Entrega 11 - Defesa Técnica        |   30 |           4,8 |      4,7 |    5,7 |  8,0 |    0,0 |    5,7 |
 
-## Nota Parcial
+## Nota Final
 
-| Integrante | Nota parcial |
+| Integrante | Nota final |
 |---|---:|
-| Bernardo Amaral Lisboa | **7,3 / 10** |
-| Daniel Luiz da Rocha Cordeiro | **8,0 / 10** |
+| Bernardo Amaral Lisboa | **6,6 / 10** |
+| Daniel Luiz da Rocha Cordeiro | **7,4 / 10** |
 | Isac Lehmkuhl dos Santos | **8,1 / 10** |
-| Monica Cancellier | **5,5 / 10** |
-| Victor Eduardo Peixer Munarim | **7,4 / 10** |
+| Monica Cancellier | **4,0 / 10** |
+| Victor Eduardo Peixer Munarim | **6,9 / 10** |
